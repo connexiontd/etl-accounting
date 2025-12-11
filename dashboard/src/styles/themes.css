@@ -1,0 +1,509 @@
+/* Sistema de temas: Oscuro, Claro y Balanceado */
+
+:root {
+  /* Tema Balanceado (Default) - Gris medio + Oro */
+  --bg-primary: #d0d0d0;  /* Gris medio, sin blancos brillantes */
+  --bg-secondary: #c0c0c0;
+  --bg-tertiary: #c8c8c8;  /* Gris para cards */
+  --bg-hover: #b8b8b8;
+
+  --text-primary: #2a2a2a;
+  --text-secondary: #4a4a4a;
+  --text-tertiary: #6a6a6a;
+  --text-inverted: #ffffff;
+
+  --border-color: rgba(0, 0, 0, 0.15);
+  --border-hover: rgba(0, 0, 0, 0.25);
+
+  --accent-primary: #d4af37;
+  --accent-secondary: #c9a961;
+  --accent-hover: #e0bd4a;
+
+  /* Sidebar - Balanceado: tono similar al contenido principal */
+  --sidebar-bg: linear-gradient(135deg, #d8d8d8 0%, #c8c8c8 100%);
+  --sidebar-text: #2a2a2a;
+  --sidebar-text-secondary: #5a5a5a;
+  --sidebar-border: rgba(0, 0, 0, 0.2);
+
+  /* Colores suaves para tema balanceado - menos brillantes */
+  --success: #047857;  /* Verde apagado, más cómodo a la vista */
+  --success-light: #059669;
+  --warning: #d97706;  /* Amarillo/naranja más oscuro */
+  --error: #b91c1c;    /* Rojo apagado, menos incandescente */
+  --error-light: #dc2626;
+  --info: #2563eb;     /* Azul más oscuro */
+
+  /* Fondos para elementos que antes eran blancos puros */
+  --bg-card: #c8c8c8;
+  --bg-modal: #d8d8d8;
+  --bg-input: #d0d0d0;
+
+  /* Table backgrounds */
+  --table-bg: #c8c8c8;
+  --table-row-hover: #b8b8b8;
+  --table-border: rgba(0, 0, 0, 0.15);
+  --table-header-bg: #d0d0d0;
+
+  /* Store badges - Balanceado */
+  --badge-empresa-bg: #d4af37;
+  --badge-empresa-text: #1a1a1a;
+  --badge-pinco-norte-bg: #60a5fa;
+  --badge-pinco-norte-text: #1a1a1a;
+  --badge-pinco-centro-bg: #34d399;
+  --badge-pinco-centro-text: #1a1a1a;
+  --badge-pinco-sur-bg: #f472b6;
+  --badge-pinco-sur-text: #1a1a1a;
+
+  /* Payment method badges - Balanceado */
+  --badge-zelle-bg: #7c3aed;
+  --badge-zelle-text: #ffffff;
+  --badge-transfer-bg: #047857;
+  --badge-transfer-text: #ffffff;
+  --badge-pagomovil-bg: #f59e0b;
+  --badge-pagomovil-text: #ffffff;
+  --badge-pos-bg: #3b82f6;
+  --badge-pos-text: #ffffff;
+  --badge-efectivo-bg: #059669;
+  --badge-efectivo-text: #ffffff;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2a2a2a;
+  --bg-tertiary: #3a3a3a;
+  --bg-hover: #4a4a4a;
+
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --text-tertiary: #9ca3af;
+  --text-inverted: #1a1a1a;
+
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(255, 255, 255, 0.2);
+
+  --accent-primary: #d4af37;
+  --accent-secondary: #c9a961;
+  --accent-hover: #e0bd4a;
+
+  /* Sidebar - Más oscuro en tema dark */
+  --sidebar-bg: linear-gradient(135deg, #0a0a0a 0%, #000000 100%);
+  --sidebar-text: rgba(255, 255, 255, 0.95);
+  --sidebar-text-secondary: rgba(255, 255, 255, 0.7);
+  --sidebar-border: rgba(212, 175, 55, 0.2);
+
+  /* Colores para tema oscuro - más brillantes para contraste */
+  --success: #10b981;
+  --success-light: #34d399;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --error-light: #f87171;
+  --info: #3b82f6;
+
+  /* Fondos para elementos - tema oscuro */
+  --bg-card: #2a2a2a;
+  --bg-modal: #2a2a2a;
+  --bg-input: #3a3a3a;
+
+  /* Table backgrounds - Dark */
+  --table-bg: #2a2a2a;
+  --table-row-hover: #3a3a3a;
+  --table-border: rgba(255, 255, 255, 0.1);
+  --table-header-bg: #1a1a1a;
+
+  /* Store badges - Dark (colores más oscuros, texto claro) */
+  --badge-empresa-bg: #92400e;
+  --badge-empresa-text: #fef3c7;
+  --badge-pinco-norte-bg: #1e40af;
+  --badge-pinco-norte-text: #dbeafe;
+  --badge-pinco-centro-bg: #065f46;
+  --badge-pinco-centro-text: #d1fae5;
+  --badge-pinco-sur-bg: #9f1239;
+  --badge-pinco-sur-text: #fce7f3;
+
+  /* Payment method badges - Dark */
+  --badge-zelle-bg: #5b21b6;
+  --badge-zelle-text: #e9d5ff;
+  --badge-transfer-bg: #065f46;
+  --badge-transfer-text: #d1fae5;
+  --badge-pagomovil-bg: #92400e;
+  --badge-pagomovil-text: #fed7aa;
+  --badge-pos-bg: #1e40af;
+  --badge-pos-text: #dbeafe;
+  --badge-efectivo-bg: #065f46;
+  --badge-efectivo-text: #d1fae5;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] {
+  --bg-primary: #e0e0e0;  /* Gris un poco más oscuro para reducir brillo */
+  --bg-secondary: #d4d4d4;
+  --bg-tertiary: #e8e8e8;
+  --bg-hover: #c8c8c8;
+
+  --text-primary: #1a1a1a;
+  --text-secondary: #3a3a3a;
+  --text-tertiary: #5a5a5a;  /* Más oscuro para mejor visibilidad */
+  --text-inverted: #f0f0f0;  /* No blanco puro */
+
+  --border-color: rgba(0, 0, 0, 0.15);
+  --border-hover: rgba(0, 0, 0, 0.22);
+
+  --accent-primary: #d4af37;
+  --accent-secondary: #c9a961;
+  --accent-hover: #e0bd4a;
+
+  /* Sidebar - Claro en tema light */
+  --sidebar-bg: linear-gradient(135deg, #d8d8d8 0%, #c8c8c8 100%);
+  --sidebar-text: #1a1a1a;
+  --sidebar-text-secondary: #5a5a5a;
+  --sidebar-border: rgba(0, 0, 0, 0.18);
+
+  /* Colores suaves para tema claro - mucho menos brillantes */
+  --success: #047857;  /* Verde apagado */
+  --success-light: #059669;
+  --warning: #d97706;  /* Amarillo/naranja más oscuro */
+  --error: #b91c1c;    /* Rojo apagado */
+  --error-light: #dc2626;
+  --info: #2563eb;     /* Azul más oscuro */
+
+  /* Fondos para elementos que antes eran blancos puros */
+  --bg-card: #d8d8d8;
+  --bg-modal: #e0e0e0;
+  --bg-input: #e8e8e8;
+
+  /* Table backgrounds - Light */
+  --table-bg: #d0d0d0;
+  --table-row-hover: #c0c0c0;
+  --table-border: rgba(0, 0, 0, 0.18);
+  --table-header-bg: #b8b8b8;
+
+  /* Store badges - Light (colores pastel, texto oscuro) */
+  --badge-empresa-bg: #fef3c7;
+  --badge-empresa-text: #92400e;
+  --badge-pinco-norte-bg: #dbeafe;
+  --badge-pinco-norte-text: #1e40af;
+  --badge-pinco-centro-bg: #d1fae5;
+  --badge-pinco-centro-text: #065f46;
+  --badge-pinco-sur-bg: #fce7f3;
+  --badge-pinco-sur-text: #9f1239;
+
+  /* Payment method badges - Light */
+  --badge-zelle-bg: #e9d5ff;
+  --badge-zelle-text: #5b21b6;
+  --badge-transfer-bg: #d1fae5;
+  --badge-transfer-text: #065f46;
+  --badge-pagomovil-bg: #fed7aa;
+  --badge-pagomovil-text: #92400e;
+  --badge-pos-bg: #dbeafe;
+  --badge-pos-text: #1e40af;
+  --badge-efectivo-bg: #d1fae5;
+  --badge-efectivo-text: #065f46;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* Utilidades */
+.transition-all {
+  transition: all var(--transition-normal);
+}
+
+.card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  color: var(--text-inverted);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+input, select, textarea {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.95rem;
+  transition: all var(--transition-fast);
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-error { color: var(--error); }
+.text-info { color: var(--info); }
+
+.bg-success { background-color: var(--success); }
+.bg-warning { background-color: var(--warning); }
+.bg-error { background-color: var(--error); }
+.bg-info { background-color: var(--info); }
+
+/* ============================================
+   ACCESSIBILITY IMPROVEMENTS
+   ============================================ */
+
+/* Focus visible states for keyboard navigation */
+:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Skip to main content link for screen readers */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--accent-primary);
+  color: var(--text-inverted);
+  padding: 8px 16px;
+  z-index: 100;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Reduced motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border-color: currentColor;
+  }
+
+  .btn {
+    border: 2px solid currentColor;
+  }
+
+  .card {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Button states for better accessibility */
+.btn:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Link focus states */
+a:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Form element focus states */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Ensure minimum tap target size for touch devices */
+@media (pointer: coarse) {
+  .btn,
+  button,
+  a,
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+/* Mobile styles */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  .card {
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .btn {
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Tablet styles */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+}
+
+/* ============================================
+   LOADING AND ANIMATION UTILITIES
+   ============================================ */
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}

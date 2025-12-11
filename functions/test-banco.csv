@@ -1,0 +1,7 @@
+Fecha,Descripción,Monto,Moneda,Tipo,Referencia,Balance
+2024-01-15,Depósito inicial,10000,USD,INGRESO,DEP-001,10000
+2024-01-16,Pago a proveedor ABC,-2500,USD,EGRESO,PAG-123,7500
+2024-01-17,Transferencia recibida,5000,USD,INGRESO,TRF-456,12500
+2024-01-18,Pago servicios públicos,-350,USD,EGRESO,PAG-124,12150
+2024-01-19,Venta productos,8000,USD,INGRESO,VTA-789,20150
+2024-01-20,Pago nómina,-4500,USD,EGRESO,NOM-202,15650

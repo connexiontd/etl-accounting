@@ -1,0 +1,283 @@
+/**
+ * Cloud Function para obtener el estado del sistema en tiempo real
+ * Endpoint: systemStatus
+ * Método: GET
+ *
+ * Mejoras implementadas:
+ * - Cache de 30 segundos para reducir queries a Cloud Logging
+ * - Búsqueda mejorada en textPayload y jsonPayload
+ * - Detección de lastBackup real desde logs
+ * - Mejor extracción de execution time
+ */
+
+const { Logging } = require('@google-cloud/logging');
+const config = require('./config');
+
+// Cache global para evitar queries repetidos
+let statusCache = null;
+let cacheTimestamp = 0;
+const CACHE_DURATION_MS = 30000; // 30 segundos
+
+const FUNCTIONS = [
+  {
+    name: 'processAccountingETL',
+    description: 'Procesamiento de archivos contables',
+    logFilter: 'resource.type="cloud_run_revision" AND resource.labels.service_name="processaccountingetl"'
+  },
+  {
+    name: 'reconcileBankTransactions',
+    description: 'Conciliación bancaria automática',
+    logFilter: 'resource.type="cloud_run_revision" AND resource.labels.service_name="reconcilebanktransactions"'
+  },
+  {
+    name: 'dashboardReconciliacion',
+    description: 'Dashboard de conciliación',
+    logFilter: 'resource.type="cloud_run_revision" AND resource.labels.service_name="dashboardreconciliacion"'
+  },
+  {
+    name: 'backupSheetsToBigQuery',
+    description: 'Backup de Google Sheets a BigQuery',
+    logFilter: 'resource.type="cloud_run_revision" AND resource.labels.service_name="backupsheetstonigquery"'
+  }
+];
+
+/**
+ * Función HTTP para obtener estado del sistema
+ */
+async function systemStatus(req, res) {
+  try {
+    // CORS
+    res.set('Access-Control-Allow-Origin', '*');
+    res.set('Access-Control-Allow-Methods', 'GET, OPTIONS');
+    res.set('Access-Control-Allow-Headers', 'Content-Type');
+
+    if (req.method === 'OPTIONS') {
+      return res.status(204).send('');
+    }
+
+    // Verificar cache
+    const now = Date.now();
+    const bypassCache = req.query.refresh === 'true';
+
+    if (!bypassCache && statusCache && (now - cacheTimestamp) < CACHE_DURATION_MS) {
+      console.log('Returning cached status');
+      return res.status(200).json({
+        ...statusCache,
+        cached: true,
+        cacheAge: Math.floor((now - cacheTimestamp) / 1000)
+      });
+    }
+
+    const projectId = config.BIGQUERY.PROJECT_ID === 'YOUR_PROJECT_ID'
+      ? 'gen-lang-client-0842380904'
+      : config.BIGQUERY.PROJECT_ID;
+
+    const logging = new Logging({ projectId });
+
+    // Obtener logs de las últimas 24 horas para cada función
+    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+
+    const functionsStatus = await Promise.all(
+      FUNCTIONS.map(async (func) => {
+        try {
+          // Query mejorada para Cloud Run logs
+          const filter = `
+            ${func.logFilter}
+            timestamp>="${oneDayAgo}"
+          `;
+
+          const [entries] = await logging.getEntries({
+            filter,
+            pageSize: 100,
+            orderBy: 'timestamp desc'
+          });
+
+          if (entries.length === 0) {
+            return {
+              name: func.name,
+              description: func.description,
+              status: 'idle',
+              lastExecution: null,
+              executionTime: null,
+              recentExecutions: 0
+            };
+          }
+
+          // Analizar entradas para determinar estado
+          const recentLogs = entries.slice(0, 20);
+          const lastLog = entries[0];
+
+          // Buscar ejecuciones iniciadas en los últimos 5 minutos
+          const fiveMinutesAgo = Date.now() - 5 * 60 * 1000;
+          const activeExecution = recentLogs.find(entry => {
+            const timestamp = new Date(entry.metadata.timestamp).getTime();
+            const isRecent = timestamp > fiveMinutesAgo;
+
+            // Buscar en textPayload o jsonPayload
+            const textPayload = entry.data?.textPayload || '';
+            const jsonMessage = entry.data?.jsonPayload?.message || '';
+            const combinedText = textPayload + ' ' + jsonMessage;
+
+            const isStarting = combinedText.includes('Iniciando') ||
+                               combinedText.includes('processing') ||
+                               combinedText.includes('started') ||
+                               combinedText.includes('Function execution started');
+            return isRecent && isStarting;
+          });
+
+          // Determinar estado
+          let status = 'idle';
+          if (activeExecution) {
+            status = 'processing';
+          } else if (lastLog) {
+            const lastTimestamp = new Date(lastLog.metadata.timestamp).getTime();
+            const tenMinutesAgo = Date.now() - 10 * 60 * 1000;
+            if (lastTimestamp > tenMinutesAgo) {
+              status = 'active';
+            }
+          }
+
+          // Contar ejecuciones de las últimas 24 horas (buscar en ambos payloads)
+          const executionCount = entries.filter(entry => {
+            const textPayload = entry.data?.textPayload || '';
+            const jsonMessage = entry.data?.jsonPayload?.message || '';
+            const combinedText = textPayload + ' ' + jsonMessage;
+            return combinedText.includes('completado') ||
+                   combinedText.includes('completed') ||
+                   combinedText.includes('finished') ||
+                   combinedText.includes('Function execution took');
+          }).length;
+
+          return {
+            name: func.name,
+            description: func.description,
+            status,
+            lastExecution: lastLog?.metadata?.timestamp || null,
+            executionTime: extractExecutionTime(lastLog),
+            recentExecutions: executionCount
+          };
+
+        } catch (error) {
+          console.error(`Error getting status for ${func.name}:`, error);
+          return {
+            name: func.name,
+            description: func.description,
+            status: 'error',
+            lastExecution: null,
+            executionTime: null,
+            error: error.message
+          };
+        }
+      })
+    );
+
+    // Detectar trabajos activos (funciones en estado processing)
+    const activeJobs = functionsStatus
+      .filter(f => f.status === 'processing')
+      .map(f => ({
+        name: f.name,
+        description: f.description,
+        startTime: f.lastExecution,
+        progress: 'En progreso...'
+      }));
+
+    // Obtener último backup real desde logs
+    let lastBackup = null;
+    try {
+      const backupFunc = functionsStatus.find(f => f.name === 'backupSheetsToBigQuery');
+      if (backupFunc && backupFunc.lastExecution) {
+        lastBackup = backupFunc.lastExecution;
+      }
+    } catch (err) {
+      console.error('Error getting lastBackup:', err);
+    }
+
+    const response = {
+      timestamp: new Date().toISOString(),
+      cloudFunctions: functionsStatus,
+      database: {
+        status: 'healthy',
+        connections: functionsStatus.filter(f => f.status !== 'error').length,
+        lastBackup
+      },
+      activeJobs,
+      summary: {
+        total: functionsStatus.length,
+        active: functionsStatus.filter(f => f.status === 'active' || f.status === 'processing').length,
+        idle: functionsStatus.filter(f => f.status === 'idle').length,
+        errors: functionsStatus.filter(f => f.status === 'error').length
+      }
+    };
+
+    // Actualizar cache
+    statusCache = response;
+    cacheTimestamp = Date.now();
+
+    res.status(200).json(response);
+
+  } catch (error) {
+    console.error('Error getting system status:', error);
+    res.status(500).json({
+      error: error.message,
+      timestamp: new Date().toISOString()
+    });
+  }
+}
+
+/**
+ * Extraer tiempo de ejecución de un log entry (mejorado)
+ * Busca en textPayload y jsonPayload
+ */
+function extractExecutionTime(logEntry) {
+  if (!logEntry || !logEntry.data) {
+    return null;
+  }
+
+  // Buscar en textPayload
+  const textPayload = logEntry.data.textPayload || '';
+  const jsonMessage = logEntry.data.jsonPayload?.message || '';
+  const jsonDuration = logEntry.data.jsonPayload?.duration;
+
+  // Si hay duration en jsonPayload, usarlo directamente
+  if (jsonDuration) {
+    if (typeof jsonDuration === 'number') {
+      return jsonDuration;
+    }
+    if (typeof jsonDuration === 'string') {
+      const match = jsonDuration.match(/(\d+\.?\d*)/);
+      if (match) return parseFloat(match[1]);
+    }
+  }
+
+  // Buscar en texto combinado
+  const combinedText = textPayload + ' ' + jsonMessage;
+
+  // Patrones más amplios para capturar tiempo de ejecución
+  const patterns = [
+    /Function execution took (\d+\.?\d*)\s*ms/i,  // Cloud Functions Gen 2
+    /Function execution took (\d+\.?\d*)\s*s/i,
+    /duration[:\s]+(\d+\.?\d*)\s*s/i,
+    /completado en (\d+\.?\d*)\s*s/i,
+    /took (\d+\.?\d*)\s*s/i,
+    /execution time[:\s]+(\d+\.?\d*)\s*s/i,
+    /(\d+\.?\d*)\s*seconds/i
+  ];
+
+  for (const pattern of patterns) {
+    const match = combinedText.match(pattern);
+    if (match && match[1]) {
+      let time = parseFloat(match[1]);
+      // Si está en ms, convertir a segundos
+      if (pattern.toString().includes('ms') && time > 100) {
+        time = time / 1000;
+      }
+      return time;
+    }
+  }
+
+  return null;
+}
+
+module.exports = {
+  systemStatus
+};

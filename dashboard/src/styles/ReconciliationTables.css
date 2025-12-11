@@ -1,0 +1,538 @@
+/**
+ * ESTILOS COMPARTIDOS PARA TABLAS DE CONCILIACIÓN
+ */
+
+/* Headers de tablas */
+.table-header {
+  margin-bottom: 16px;
+}
+
+.table-header h3 {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.table-description {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* Info banner */
+.table-info-banner {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--info);
+  border-left: 4px solid var(--info);
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.info-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+.info-text {
+  flex: 1;
+  color: var(--text-primary);
+}
+
+.info-text strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.info-text p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Montos */
+.monto-bs {
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  color: var(--success);
+}
+
+.monto-usd {
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  color: var(--info);
+}
+
+.monto-negativo {
+  color: var(--error) !important;
+}
+
+.monto-positivo {
+  color: var(--success) !important;
+}
+
+/* Badges de método de pago */
+.badge-metodo {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge-metodo.zelle {
+  background: var(--badge-zelle-bg);
+  color: var(--badge-zelle-text);
+}
+
+.badge-metodo.transferencia {
+  background: var(--badge-transfer-bg);
+  color: var(--badge-transfer-text);
+}
+
+.badge-metodo.pago-movil,
+.badge-metodo.pagomovil {
+  background: var(--badge-pagomovil-bg);
+  color: var(--badge-pagomovil-text);
+}
+
+.badge-metodo.pos {
+  background: var(--badge-pos-bg);
+  color: var(--badge-pos-text);
+}
+
+.badge-metodo.efectivo {
+  background: var(--badge-efectivo-bg);
+  color: var(--badge-efectivo-text);
+}
+
+/* Badges de tiendas */
+.badge-tienda {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge-tienda.empresa,
+.badge-tienda.empresa-plastic,
+.badge-tienda.f-plastic {
+  background: var(--badge-empresa-bg);
+  color: var(--badge-empresa-text);
+}
+
+.badge-tienda.pinco-norte,
+.badge-tienda.p-norte {
+  background: var(--badge-pinco-norte-bg);
+  color: var(--badge-pinco-norte-text);
+}
+
+.badge-tienda.pinco-centro,
+.badge-tienda.p-centro {
+  background: var(--badge-pinco-centro-bg);
+  color: var(--badge-pinco-centro-text);
+}
+
+.badge-tienda.pinco-sur,
+.badge-tienda.p-sur {
+  background: var(--badge-pinco-sur-bg);
+  color: var(--badge-pinco-sur-text);
+}
+
+/* Badges de score */
+.badge-score {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge-score.score-excellent {
+  background: var(--success);
+  color: var(--text-inverted);
+  border: 1px solid var(--success);
+  opacity: 0.9;
+}
+
+.badge-score.score-high {
+  background: var(--info);
+  color: var(--text-inverted);
+  border: 1px solid var(--info);
+  opacity: 0.9;
+}
+
+.badge-score.score-medium {
+  background: var(--warning);
+  color: var(--text-primary);
+  border: 1px solid var(--warning);
+  opacity: 0.9;
+}
+
+.badge-score.score-low {
+  background: var(--error);
+  color: var(--text-inverted);
+  border: 1px solid var(--error);
+  opacity: 0.9;
+}
+
+/* Badges de método de matching */
+.badge-metodo-match {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-metodo-match.factura_exacta {
+  background: var(--success);
+  color: var(--text-inverted);
+  opacity: 0.85;
+}
+
+.badge-metodo-match.cedula {
+  background: var(--info);
+  color: var(--text-inverted);
+  opacity: 0.85;
+}
+
+.badge-metodo-match.scoring {
+  background: var(--warning);
+  color: var(--text-primary);
+  opacity: 0.85;
+}
+
+.badge-metodo-match.ia {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* Badges de tipo de transferencia */
+.badge-tipo-transferencia {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-tipo-transferencia.transferencia {
+  background: var(--info);
+  color: var(--text-inverted);
+  opacity: 0.85;
+}
+
+.badge-tipo-transferencia.traspaso {
+  background: var(--success);
+  color: var(--text-inverted);
+  opacity: 0.85;
+}
+
+.badge-tipo-transferencia.cheque {
+  background: var(--warning);
+  color: var(--text-primary);
+  opacity: 0.85;
+}
+
+.badge-tipo-transferencia.comisión {
+  background: var(--error);
+  color: var(--text-inverted);
+  opacity: 0.85;
+}
+
+.badge-tipo-transferencia.otro {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* Badges de estado */
+.badge-estado {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-estado.marcada {
+  background: var(--success);
+  color: var(--text-inverted);
+  opacity: 0.85;
+}
+
+.badge-estado.detectada {
+  background: var(--warning);
+  color: var(--text-primary);
+  opacity: 0.85;
+}
+
+/* Badges de etapa */
+.badge-etapa {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* Badges de aprobación */
+.badge-aprobacion {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-aprobacion.auto {
+  background: var(--info);
+  color: var(--text-inverted);
+  opacity: 0.85;
+}
+
+.badge-aprobacion.manual {
+  background: var(--warning);
+  color: var(--text-primary);
+  opacity: 0.85;
+}
+
+/* Diferencias */
+.diff-exact {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.diff-small {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.diff-medium {
+  color: var(--warning);
+  font-weight: 600;
+  filter: brightness(0.9);
+}
+
+.diff-large {
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* Descripción truncada */
+.descripcion-truncate {
+  display: block;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Acciones de tabla */
+.table-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-action {
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-action:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-action:active {
+  transform: translateY(0);
+}
+
+.btn-search {
+  background: var(--info);
+  color: var(--text-inverted);
+}
+
+.btn-search:hover {
+  background: var(--info);
+  filter: brightness(0.9);
+}
+
+.btn-approve {
+  background: var(--success);
+  color: var(--text-inverted);
+}
+
+.btn-approve:hover {
+  background: var(--success);
+  filter: brightness(0.9);
+}
+
+.btn-reject {
+  background: var(--error);
+  color: var(--text-inverted);
+}
+
+.btn-reject:hover {
+  background: var(--error);
+  filter: brightness(0.9);
+}
+
+.btn-mark {
+  background: var(--info);
+  color: var(--text-inverted);
+}
+
+.btn-mark:hover {
+  background: var(--info);
+  filter: brightness(0.9);
+}
+
+.btn-unmark {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-unmark:hover {
+  background: var(--bg-hover);
+  filter: brightness(0.95);
+}
+
+.btn-details {
+  background: var(--info);
+  color: var(--text-inverted);
+}
+
+.btn-details:hover {
+  background: var(--info);
+  filter: brightness(0.9);
+}
+
+.btn-revert {
+  background: var(--warning);
+  color: var(--text-primary);
+}
+
+.btn-revert:hover {
+  background: var(--warning);
+  filter: brightness(0.9);
+}
+
+/* Resumen de tabla */
+.table-summary {
+  display: flex;
+  gap: 24px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  flex-wrap: wrap;
+  margin-top: 16px;
+  border-radius: 0 0 8px 8px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.summary-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.summary-value.success {
+  color: var(--success);
+}
+
+.summary-value.warning {
+  color: var(--warning);
+}
+
+.summary-value.excellent {
+  color: var(--success);
+  filter: brightness(0.85);
+}
+
+.summary-value.monto {
+  font-family: 'Courier New', monospace;
+  color: var(--info);
+}
+
+.summary-value small.metodo-stat {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+/* Estilos específicos de tablas */
+.pendientes-table .data-table tbody tr:hover {
+  background: var(--table-row-hover);
+  filter: brightness(0.98);
+}
+
+.revision-manual-table .data-table tbody tr:hover {
+  background: var(--table-row-hover);
+  filter: brightness(0.97);
+}
+
+.transferencias-internas-table .data-table tbody tr:hover {
+  background: var(--table-row-hover);
+  filter: brightness(0.96);
+}
+
+.conciliados-table .data-table tbody tr:hover {
+  background: var(--table-row-hover);
+  filter: brightness(0.95);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .table-actions {
+    flex-direction: column;
+  }
+
+  .btn-action {
+    width: 100%;
+  }
+
+  .table-summary {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .descripcion-truncate {
+    max-width: 150px;
+  }
+}

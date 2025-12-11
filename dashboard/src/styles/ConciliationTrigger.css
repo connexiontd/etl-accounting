@@ -1,0 +1,262 @@
+/**
+ * ESTILOS PARA EL COMPONENTE ConciliationTrigger
+ */
+
+.conciliation-trigger {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--bg-card);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+.trigger-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.trigger-header h2 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.trigger-header .subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.trigger-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Form Groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.form-group .help-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Inputs */
+.date-input,
+.store-select {
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  transition: border-color 0.2s;
+}
+
+.date-input:hover,
+.store-select:hover {
+  border-color: var(--border-hover);
+}
+
+.date-input:focus,
+.store-select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+.date-input:disabled,
+.store-select:disabled {
+  background: var(--bg-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Datos Info */
+.datos-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.datos-info .icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.datos-info.validando {
+  background: var(--bg-secondary);
+  border: 1px solid var(--info);
+  color: var(--info);
+}
+
+.datos-info.sin-datos {
+  background: var(--bg-secondary);
+  border: 1px solid var(--warning);
+  color: var(--warning);
+}
+
+.datos-info.disponibles {
+  background: var(--bg-secondary);
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+
+.datos-info strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.datos-info p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.datos-info small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error Message */
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--error);
+  border-left: 4px solid var(--error);
+  border-radius: 6px;
+  color: var(--error);
+  font-size: 14px;
+}
+
+.error-message .icon {
+  font-size: 18px;
+}
+
+/* Botón Principal */
+.form-actions {
+  margin-top: 8px;
+}
+
+.btn-primary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-inverted);
+  background: var(--accent-primary);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-primary.loading {
+  background: var(--accent-secondary);
+  cursor: wait;
+}
+
+.btn-primary .icon {
+  font-size: 18px;
+}
+
+/* Info Box */
+.info-box {
+  padding: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.info-box h4 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.info-box ul {
+  margin: 0 0 12px 0;
+  padding-left: 20px;
+  color: var(--text-secondary);
+}
+
+.info-box li {
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+.info-box p {
+  margin: 0;
+  color: var(--text-tertiary);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .conciliation-trigger {
+    padding: 16px;
+  }
+
+  .trigger-header h2 {
+    font-size: 20px;
+  }
+
+  .btn-primary {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+}

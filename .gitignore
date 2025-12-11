@@ -1,0 +1,52 @@
+# Environment variables - NEVER commit these!
+.env
+.env.local
+.env.*.local
+*.env
+*.env.yaml
+!.env.example
+!.env.yaml.example
+
+# API Keys and Secrets
+**/config.js
+**/*-apikey.sh
+**/deploy-*.log
+service-account*.json
+*.key.json
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+**/dist/
+**/build/
+
+# Logs
+*.log
+logs/
+**/logs/
+
+# OS
+.DS_Store
+Thumbs.db
+._*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Backups
+*_backup_*/
+
+# Test files
+**/test-*.json
+**/test-*.js
+!**/test-*.spec.js
+
+# Deployment logs
+deploy*.log

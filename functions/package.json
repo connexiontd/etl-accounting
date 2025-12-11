@@ -1,0 +1,52 @@
+{
+  "name": "etl-accounting-empresa",
+  "version": "1.0.0",
+  "description": "Sistema ETL para procesamiento de contabilidad de Ferreplastic usando Claude y Google Sheets",
+  "main": "index.js",
+  "scripts": {
+    "start": "functions-framework --target=processAccountingETL",
+    "test": "node index.js",
+    "deploy": "gcloud functions deploy processAccountingETL --runtime nodejs20 --trigger-http --allow-unauthenticated --region us-central1 --memory 512MB --timeout 3600s --env-vars-file .env.yaml",
+    "deploy-prod": "gcloud functions deploy processAccountingETL --runtime nodejs20 --trigger-http --allow-unauthenticated --region us-central1 --memory 1GB --timeout 3600s --max-instances 10",
+    "logs": "gcloud functions logs read processAccountingETL --limit 50",
+    "logs-tail": "gcloud functions logs read processAccountingETL --limit 50 --follow",
+    "describe": "gcloud functions describe processAccountingETL"
+  },
+  "keywords": [
+    "etl",
+    "accounting",
+    "claude",
+    "google-sheets",
+    "pdf-processing",
+    "empresa"
+  ],
+  "author": "Ferreplastic",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.70.0",
+    "@google-cloud/functions-framework": "^3.4.2",
+    "@google-cloud/logging": "^11.2.1",
+    "@google-cloud/monitoring": "^4.0.0",
+    "@google-cloud/pubsub": "^4.10.0",
+    "@google-cloud/storage": "^7.17.3",
+    "axios": "^1.13.2",
+    "cors": "^2.8.5",
+    "csv-parse": "^6.1.0",
+    "dotenv": "^16.4.7",
+    "fast-levenshtein": "^3.0.0",
+    "firebase-admin": "^13.6.0",
+    "form-data": "^4.0.5",
+    "googleapis": "^144.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "pdf-lib": "^1.17.1",
+    "uuid": "^9.0.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "eslint": "^9.17.0",
+    "nodemon": "^3.1.9"
+  }
+}

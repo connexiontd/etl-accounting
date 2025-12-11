@@ -1,0 +1,341 @@
+/**
+ * Estilos para AuditPanel
+ */
+
+.audit-panel {
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+}
+
+.audit-header {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.audit-header h3 {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.audit-header h3::before {
+  content: '🔍';
+}
+
+.audit-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Cards Grid */
+.audit-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1200px) {
+  .audit-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .audit-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Individual Card */
+.audit-card {
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.audit-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--card-accent, #6b7280);
+  transition: width 0.2s;
+}
+
+.audit-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.audit-card:hover::before {
+  width: 100%;
+  opacity: 0.1;
+}
+
+.audit-card.expanded {
+  border-color: var(--card-accent, #6b7280);
+}
+
+/* Status Colors */
+.audit-card.status-ok {
+  --card-accent: var(--success, #047857);
+}
+
+.audit-card.status-warning {
+  --card-accent: var(--warning, #d97706);
+}
+
+.audit-card.status-danger {
+  --card-accent: var(--error, #b91c1c);
+}
+
+/* Card Icon */
+.card-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+/* Card Body */
+.card-body {
+  position: relative;
+  z-index: 1;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Comparison rows */
+.card-comparison {
+  margin-bottom: 12px;
+}
+
+.comparison-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.comparison-row .label {
+  color: var(--text-secondary);
+}
+
+.comparison-row .value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Difference indicator */
+.card-diff {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.card-diff.positive {
+  background: rgba(185, 28, 28, 0.15);
+  color: var(--error, #b91c1c);
+}
+
+.card-diff.negative {
+  background: rgba(4, 120, 87, 0.15);
+  color: var(--success, #047857);
+}
+
+.status-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  background: currentColor;
+  color: white;
+}
+
+.status-ok .status-icon {
+  background: var(--success, #047857);
+}
+
+.status-warning .status-icon {
+  background: var(--warning, #d97706);
+}
+
+.status-danger .status-icon {
+  background: var(--error, #b91c1c);
+}
+
+/* Main value for count cards */
+.card-main-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.big-number {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.unit {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.card-secondary {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Detail Panel */
+.audit-detail-panel {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.audit-detail-panel h4 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.detail-table {
+  overflow-x: auto;
+}
+
+.detail-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.detail-table th,
+.detail-table td {
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.detail-table th {
+  background: var(--bg-tertiary);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.detail-table td.monto {
+  font-weight: 600;
+  color: var(--success, #047857);
+  text-align: right;
+}
+
+.detail-table td.descripcion {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.detail-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.detail-table td.empty {
+  text-align: center;
+  color: var(--text-secondary);
+  font-style: italic;
+  padding: 20px;
+}
+
+/* Split Layout for Comparison Panels (Declarado vs Banco) */
+.detail-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .detail-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail-section {
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.detail-section h5 {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.detail-section .detail-table table {
+  font-size: 12px;
+}
+
+.detail-section .detail-table th,
+.detail-section .detail-table td {
+  padding: 6px 8px;
+}
+
+.detail-section .detail-table th {
+  font-size: 10px;
+}
